@@ -7,7 +7,16 @@ PIXEL can be run as an interactive terminal container without installing Java or
 - Docker Engine (`docker`)
 - Docker Compose v2 (`docker compose`) — optional
 
-## Build the Image
+## Quick Install (Docker-Only, No Host Java Required)
+
+```bash
+./install.sh
+pixel
+```
+
+This builds `pixel:0.1.0`, creates the `pixel_data` volume, and installs `~/.local/bin/pixel`.
+
+## Build the Image Manually
 
 ```bash
 docker build -t pixel:0.1.0 -t pixel:latest .

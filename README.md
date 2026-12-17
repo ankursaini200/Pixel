@@ -44,7 +44,7 @@
 ./pixel
 ```
 
-### Install Locally (`~/.local/bin/pixel`)
+### Install Locally via Docker (`~/.local/bin/pixel`, No Host Java Required)
 
 ```bash
 ./install.sh
