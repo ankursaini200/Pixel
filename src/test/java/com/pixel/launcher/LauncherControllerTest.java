@@ -67,16 +67,16 @@ class LauncherControllerTest {
         assertThat(state.getSelectedGameIndex()).isEqualTo(1);
 
         controller.handleAction(state, LauncherAction.MOVE_DOWN);
-        assertThat(state.getSelectedGameIndex()).isEqualTo(3);
+        assertThat(state.getSelectedGameIndex()).isEqualTo(2);
 
         controller.handleAction(state, LauncherAction.SELECT);
         assertThat(state.hasUnavailableGameNotice()).isTrue();
-        assertThat(state.getUnavailableGameNotice().name()).isEqualTo("PAC-MAN");
+        assertThat(state.getUnavailableGameNotice().name()).isEqualTo("Space Invaders");
 
         // Navigation should be blocked while modal is open
         boolean changed = controller.handleAction(state, LauncherAction.MOVE_DOWN);
         assertThat(changed).isFalse();
-        assertThat(state.getSelectedGameIndex()).isEqualTo(3);
+        assertThat(state.getSelectedGameIndex()).isEqualTo(2);
 
         // Escape or Enter dismisses modal
         controller.handleAction(state, LauncherAction.BACK);

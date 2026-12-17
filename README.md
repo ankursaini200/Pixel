@@ -57,6 +57,21 @@ To uninstall:
 ./install.sh --uninstall
 ```
 
+### Run with Docker
+
+```bash
+docker build -t pixel:0.1.0 .
+docker run --rm -it -v pixel_data:/data -e TERM="${TERM:-xterm-256color}" -e COLORTERM="${COLORTERM:-truecolor}" pixel:0.1.0
+```
+
+Or with Docker Compose:
+
+```bash
+docker compose run --rm pixel
+```
+
+See [DOCKER.md](DOCKER.md) for volume management, environment variables, and troubleshooting.
+
 ### Run Directly via JAR or Maven
 
 ```bash

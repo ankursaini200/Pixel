@@ -1,0 +1,22 @@
+services:
+  pixel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pixel:0.1.0
+    container_name: pixel-arcade
+    stdin_open: true
+    tty: true
+    volumes:
+      - pixel_data:/data
+    environment:
+      PIXEL_DATA_DIR: /data
+      PIXEL_LOG_LEVEL: ${PIXEL_LOG_LEVEL:-WARN}
+      PIXEL_ANIMATIONS_ENABLED: ${PIXEL_ANIMATIONS_ENABLED:-true}
+      PIXEL_THEME: ${PIXEL_THEME:-Neon Arcade}
+      TERM: ${TERM:-xterm-256color}
+      COLORTERM: ${COLORTERM:-truecolor}
+
+volumes:
+  pixel_data:
+    name: pixel_data
