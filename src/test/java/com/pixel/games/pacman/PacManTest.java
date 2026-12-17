@@ -50,10 +50,15 @@ class PacManTest {
         Position blinkyPos = new Position(10, 5);
 
         Ghost blinky = new Ghost(GhostType.BLINKY, blinkyPos);
+        blinky.setMode(GhostMode.CHASE);
         Ghost pinky = new Ghost(GhostType.PINKY, new Position(10, 7));
+        pinky.setMode(GhostMode.CHASE);
         Ghost inky = new Ghost(GhostType.INKY, new Position(9, 7));
+        inky.setMode(GhostMode.CHASE);
         Ghost clydeNear = new Ghost(GhostType.CLYDE, new Position(10, 9));
+        clydeNear.setMode(GhostMode.CHASE);
         Ghost clydeFar = new Ghost(GhostType.CLYDE, new Position(1, 1));
+        clydeFar.setMode(GhostMode.CHASE);
 
         assertThat(ai.resolveTarget(blinky, player, blinkyPos, GhostMode.CHASE)).isEqualTo(player.getPosition());
         assertThat(ai.resolveTarget(pinky, player, blinkyPos, GhostMode.CHASE)).isNotEqualTo(player.getPosition());
