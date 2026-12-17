@@ -7,16 +7,14 @@ import com.pixel.engine.GameLoopMode;
 import com.pixel.engine.GameMode;
 import com.pixel.engine.GameOutcomeReport;
 import com.pixel.engine.GameRenderer;
-import org.springframework.stereotype.Component;
 
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * Playable Roguelike Arena game integrated with the PIXEL core game engine.
+ * Legacy Roguelike Arena implementation (replaced by PAC-MAN in active catalog).
  */
-@Component
 public class RoguelikeArenaGame implements ArcadeGame {
 
     public static final String GAME_ID = "roguelike-arena";

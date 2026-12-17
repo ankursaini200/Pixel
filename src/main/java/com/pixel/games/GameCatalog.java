@@ -52,10 +52,10 @@ public class GameCatalog {
                         GameStatus.COMING_SOON
                 ),
                 new GameEntry(
-                        "roguelike-arena",
-                        "Roguelike Arena",
-                        "Roguelike",
-                        "Turn-based grid survival with loot, abilities & boss waves.",
+                        "pac-man",
+                        "PAC-MAN",
+                        "Arcade",
+                        "Classic maze chase with four ghosts, power pellets & fruit.",
                         GameStatus.COMING_SOON
                 ),
                 new GameEntry(

@@ -94,6 +94,17 @@ public class AchievementService {
                         "Defeat your first Arena Boss.", 1,
                         (s, r) -> s.getRaBossesDefeated()),
 
+                // PAC-MAN
+                new AchievementDefinition("PACMAN_GHOST_EATER", "pac-man", "Ghost Chaser",
+                        "Eat your first frightened ghost in PAC-MAN.", 1,
+                        (s, r) -> s.getPacmanGhostsEaten()),
+                new AchievementDefinition("PACMAN_PELLETS_100", "pac-man", "Pellet Vacuum",
+                        "Collect 100 pellets in PAC-MAN.", 100,
+                        (s, r) -> s.getPacmanPelletsCollected()),
+                new AchievementDefinition("PACMAN_MAZE_CHAMP", "pac-man", "Maze Champion",
+                        "Win a full PAC-MAN run.", 1,
+                        (s, r) -> s.getPacmanGamesWon()),
+
                 // Connect Four
                 new AchievementDefinition("C4_FIRST_WIN", "connect-four", "Four in a Row",
                         "Win your first Connect Four match.", 1,

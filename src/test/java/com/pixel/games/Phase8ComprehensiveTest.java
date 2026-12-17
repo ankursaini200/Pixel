@@ -5,7 +5,7 @@ import com.pixel.engine.GameManager;
 import com.pixel.engine.GameMode;
 import com.pixel.engine.GameRenderer;
 import com.pixel.games.connectfour.ConnectFourGame;
-import com.pixel.games.roguelikearena.RoguelikeArenaGame;
+import com.pixel.games.pacman.PacManGame;
 import com.pixel.games.snake.SnakeGame;
 import com.pixel.games.spaceinvaders.SpaceInvadersGame;
 import com.pixel.games.tetris.TetrisGame;
@@ -64,8 +64,8 @@ class Phase8ComprehensiveTest {
                 List.of(GameInput.of(GameInput.Key.ENTER), GameInput.of(GameInput.Key.Q)));
         runQuickSession(state, mockRenderer, SpaceInvadersGame.GAME_ID, GameMode.SINGLE_PLAYER,
                 List.of(GameInput.of(GameInput.Key.ENTER), GameInput.of(GameInput.Key.SPACE), GameInput.of(GameInput.Key.ESCAPE)));
-        runQuickSession(state, mockRenderer, RoguelikeArenaGame.GAME_ID, GameMode.SINGLE_PLAYER,
-                List.of(GameInput.of(GameInput.Key.RIGHT), GameInput.of(GameInput.Key.ESCAPE)));
+        runQuickSession(state, mockRenderer, PacManGame.GAME_ID, GameMode.SINGLE_PLAYER,
+                List.of(GameInput.of(GameInput.Key.LEFT), GameInput.of(GameInput.Key.ESCAPE)));
         runQuickSession(state, mockRenderer, ConnectFourGame.GAME_ID, GameMode.HUMAN_VS_HUMAN,
                 List.of(GameInput.of(GameInput.Key.ENTER), GameInput.of(GameInput.Key.Q)));
         runQuickSession(state, mockRenderer, TetrisGame.GAME_ID, GameMode.SINGLE_PLAYER,

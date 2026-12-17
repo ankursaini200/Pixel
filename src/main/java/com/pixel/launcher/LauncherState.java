@@ -43,7 +43,7 @@ public class LauncherState {
             "snake",
             "tic-tac-toe",
             "space-invaders",
-            "roguelike-arena",
+            "pac-man",
             "connect-four",
             "tetris"
     );

@@ -148,6 +148,28 @@ public class PlayerStatistics {
     @Column(name = "tetris_longest_duration_seconds", nullable = false)
     private long tetrisLongestDurationSeconds;
 
+    // PAC-MAN
+    @Column(name = "pacman_high_score", nullable = false)
+    private int pacmanHighScore;
+
+    @Column(name = "pacman_highest_level", nullable = false)
+    private int pacmanHighestLevel;
+
+    @Column(name = "pacman_pellets_collected", nullable = false)
+    private int pacmanPelletsCollected;
+
+    @Column(name = "pacman_ghosts_eaten", nullable = false)
+    private int pacmanGhostsEaten;
+
+    @Column(name = "pacman_fruits_collected", nullable = false)
+    private int pacmanFruitsCollected;
+
+    @Column(name = "pacman_games_played", nullable = false)
+    private int pacmanGamesPlayed;
+
+    @Column(name = "pacman_games_won", nullable = false)
+    private int pacmanGamesWon;
+
     protected PlayerStatistics() {
     }
 
@@ -247,4 +269,19 @@ public class PlayerStatistics {
     public void setTetrisLongestDurationSeconds(long tetrisLongestDurationSeconds) {
         this.tetrisLongestDurationSeconds = tetrisLongestDurationSeconds;
     }
+
+    public int getPacmanHighScore() { return pacmanHighScore; }
+    public void setPacmanHighScore(int pacmanHighScore) { this.pacmanHighScore = pacmanHighScore; }
+    public int getPacmanHighestLevel() { return pacmanHighestLevel; }
+    public void setPacmanHighestLevel(int pacmanHighestLevel) { this.pacmanHighestLevel = pacmanHighestLevel; }
+    public int getPacmanPelletsCollected() { return pacmanPelletsCollected; }
+    public void setPacmanPelletsCollected(int pacmanPelletsCollected) { this.pacmanPelletsCollected = pacmanPelletsCollected; }
+    public int getPacmanGhostsEaten() { return pacmanGhostsEaten; }
+    public void setPacmanGhostsEaten(int pacmanGhostsEaten) { this.pacmanGhostsEaten = pacmanGhostsEaten; }
+    public int getPacmanFruitsCollected() { return pacmanFruitsCollected; }
+    public void setPacmanFruitsCollected(int pacmanFruitsCollected) { this.pacmanFruitsCollected = pacmanFruitsCollected; }
+    public int getPacmanGamesPlayed() { return pacmanGamesPlayed; }
+    public void setPacmanGamesPlayed(int pacmanGamesPlayed) { this.pacmanGamesPlayed = pacmanGamesPlayed; }
+    public int getPacmanGamesWon() { return pacmanGamesWon; }
+    public void setPacmanGamesWon(int pacmanGamesWon) { this.pacmanGamesWon = pacmanGamesWon; }
 }

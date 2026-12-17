@@ -51,7 +51,7 @@ class Phase3IntegrationTest {
         assertThat(gameCatalog.findById("snake")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
         assertThat(gameCatalog.findById("tic-tac-toe")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
         assertThat(gameCatalog.findById("space-invaders")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
-        assertThat(gameCatalog.findById("roguelike-arena")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
+        assertThat(gameCatalog.findById("pac-man")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
         assertThat(gameCatalog.findById("connect-four")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
         assertThat(gameCatalog.findById("tetris")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
     }

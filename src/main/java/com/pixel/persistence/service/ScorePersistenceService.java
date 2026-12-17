@@ -145,6 +145,17 @@ public class ScorePersistenceService {
                 stats.setRaBossesDefeated(stats.getRaBossesDefeated() + report.metric("bossesDefeated"));
                 stats.setRaHighestScore(Math.max(stats.getRaHighestScore(), report.score()));
             }
+            case "pac-man" -> {
+                stats.setPacmanHighScore(Math.max(stats.getPacmanHighScore(), report.score()));
+                stats.setPacmanHighestLevel(Math.max(stats.getPacmanHighestLevel(), report.metric("level")));
+                stats.setPacmanPelletsCollected(stats.getPacmanPelletsCollected() + report.metric("pelletsCollected"));
+                stats.setPacmanGhostsEaten(stats.getPacmanGhostsEaten() + report.metric("ghostsEaten"));
+                stats.setPacmanFruitsCollected(stats.getPacmanFruitsCollected() + report.metric("fruitsCollected"));
+                stats.setPacmanGamesPlayed(stats.getPacmanGamesPlayed() + 1);
+                if (report.outcome() == GameOutcomeReport.Outcome.WIN) {
+                    stats.setPacmanGamesWon(stats.getPacmanGamesWon() + 1);
+                }
+            }
             case "connect-four" -> updateConnectFourStats(stats, report);
             case "tetris" -> {
                 stats.setTetrisHighScore(Math.max(stats.getTetrisHighScore(), report.score()));

@@ -6,7 +6,7 @@ import com.pixel.engine.GameMode;
 import com.pixel.engine.GameRegistry;
 import com.pixel.engine.GameRenderer;
 import com.pixel.games.connectfour.ConnectFourGame;
-import com.pixel.games.roguelikearena.RoguelikeArenaGame;
+import com.pixel.games.pacman.PacManGame;
 import com.pixel.games.snake.SnakeGame;
 import com.pixel.games.spaceinvaders.SpaceInvadersGame;
 import com.pixel.games.tetris.TetrisGame;
@@ -48,7 +48,7 @@ class Phase5IntegrationTest {
         assertThat(gameRegistry.isAvailable(SnakeGame.GAME_ID)).isTrue();
         assertThat(gameRegistry.isAvailable(TicTacToeGame.GAME_ID)).isTrue();
         assertThat(gameRegistry.isAvailable(SpaceInvadersGame.GAME_ID)).isTrue();
-        assertThat(gameRegistry.isAvailable(RoguelikeArenaGame.GAME_ID)).isTrue();
+        assertThat(gameRegistry.isAvailable(PacManGame.GAME_ID)).isTrue();
         assertThat(gameRegistry.isAvailable(ConnectFourGame.GAME_ID)).isTrue();
         assertThat(gameRegistry.isAvailable(TetrisGame.GAME_ID)).isTrue();
 
@@ -93,15 +93,15 @@ class Phase5IntegrationTest {
         Mockito.when(mockRenderer.getWidth()).thenReturn(90);
         Mockito.when(mockRenderer.getHeight()).thenReturn(30);
 
-        Queue<GameInput> rogueInputs = new ConcurrentLinkedQueue<>(List.of(
+        Queue<GameInput> pacmanInputs = new ConcurrentLinkedQueue<>(List.of(
                 GameInput.of(GameInput.Key.RIGHT),
                 GameInput.of(GameInput.Key.P),
                 GameInput.of(GameInput.Key.P),
                 GameInput.of(GameInput.Key.ESCAPE)
         ));
         gameManager.runInteractiveSession(
-                RoguelikeArenaGame.GAME_ID, GameMode.SINGLE_PLAYER, mockRenderer,
-                () -> Optional.ofNullable(rogueInputs.poll()), "Neon Arcade"
+                PacManGame.GAME_ID, GameMode.SINGLE_PLAYER, mockRenderer,
+                () -> Optional.ofNullable(pacmanInputs.poll()), "Neon Arcade"
         );
 
         Queue<GameInput> c4Inputs = new ConcurrentLinkedQueue<>(List.of(

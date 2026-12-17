@@ -71,7 +71,7 @@ class LauncherControllerTest {
 
         controller.handleAction(state, LauncherAction.SELECT);
         assertThat(state.hasUnavailableGameNotice()).isTrue();
-        assertThat(state.getUnavailableGameNotice().name()).isEqualTo("Roguelike Arena");
+        assertThat(state.getUnavailableGameNotice().name()).isEqualTo("PAC-MAN");
 
         // Navigation should be blocked while modal is open
         boolean changed = controller.handleAction(state, LauncherAction.MOVE_DOWN);

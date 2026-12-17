@@ -22,7 +22,7 @@ class GameCatalogTest {
                         "Snake",
                         "Tic-Tac-Toe",
                         "Space Invaders",
-                        "Roguelike Arena",
+                        "PAC-MAN",
                         "Connect Four",
                         "Tetris"
                 );

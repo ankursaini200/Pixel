@@ -356,7 +356,8 @@ public class ScreenRenderer {
             tg.putString(x + 2, row + 3, MenuComponent.padRight(
                     "Space Invaders: Best " + s.getSiHighScore() + " | Wave " + s.getSiHighestWave() + " | Kills " + s.getSiEnemiesDestroyed(), width - 4));
             tg.putString(x + 2, row + 4, MenuComponent.padRight(
-                    "Roguelike: Best " + s.getRaHighestScore() + " | Wave " + s.getRaHighestWave() + " | Bosses " + s.getRaBossesDefeated(), width - 4));
+                    "PAC-MAN: Best " + s.getPacmanHighScore() + " | Lvl " + s.getPacmanHighestLevel()
+                            + " | Ghosts " + s.getPacmanGhostsEaten(), width - 4));
             tg.putString(x + 2, row + 5, MenuComponent.padRight(
                     "Tetris: Best " + s.getTetrisHighScore() + " | Lines " + s.getTetrisTotalLines() + " | Lvl " + s.getTetrisHighestLevel(), width - 4));
             row += gameH + 1;

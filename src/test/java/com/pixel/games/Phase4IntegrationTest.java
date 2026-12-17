@@ -44,7 +44,7 @@ class Phase4IntegrationTest {
         assertThat(gameCatalog.getImplementedGamesCount()).isEqualTo(6);
 
         assertThat(gameCatalog.findById("space-invaders")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
-        assertThat(gameCatalog.findById("roguelike-arena")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
+        assertThat(gameCatalog.findById("pac-man")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
         assertThat(gameCatalog.findById("connect-four")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
         assertThat(gameCatalog.findById("tetris")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
     }
