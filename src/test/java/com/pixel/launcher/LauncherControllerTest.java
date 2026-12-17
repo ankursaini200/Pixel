@@ -34,7 +34,7 @@ class LauncherControllerTest {
     void shouldNavigateMenuWithWrapAround() {
         controller.handleAction(state, LauncherAction.MOVE_UP);
         assertThat(state.getActiveSection()).isEqualTo(LauncherMenu.EXIT);
-        assertThat(state.getSelectedMenuIndex()).isEqualTo(5);
+        assertThat(state.getSelectedMenuIndex()).isEqualTo(LauncherMenu.values().length - 1);
 
         controller.handleAction(state, LauncherAction.MOVE_DOWN);
         assertThat(state.getActiveSection()).isEqualTo(LauncherMenu.HOME);
@@ -43,7 +43,7 @@ class LauncherControllerTest {
 
     @Test
     void shouldJumpDirectlyToSections() {
-        controller.handleAction(state, LauncherAction.JUMP_3);
+        controller.handleAction(state, LauncherAction.JUMP_4);
         assertThat(state.getActiveSection()).isEqualTo(LauncherMenu.STATISTICS);
         assertThat(state.getFocusPane()).isEqualTo(LauncherState.FocusPane.SIDEBAR);
 
@@ -71,7 +71,7 @@ class LauncherControllerTest {
 
         controller.handleAction(state, LauncherAction.SELECT);
         assertThat(state.hasUnavailableGameNotice()).isTrue();
-        assertThat(state.getUnavailableGameNotice().name()).isEqualTo("Dungeon Crawler");
+        assertThat(state.getUnavailableGameNotice().name()).isEqualTo("Roguelike Arena");
 
         // Navigation should be blocked while modal is open
         boolean changed = controller.handleAction(state, LauncherAction.MOVE_DOWN);
@@ -85,7 +85,7 @@ class LauncherControllerTest {
 
     @Test
     void shouldToggleSettingsThemeAndAnimations() {
-        controller.handleAction(state, LauncherAction.JUMP_5);
+        controller.handleAction(state, LauncherAction.JUMP_7);
         assertThat(state.getActiveSection()).isEqualTo(LauncherMenu.SETTINGS);
         assertThat(state.getFocusPane()).isEqualTo(LauncherState.FocusPane.CONTENT);
         assertThat(state.getCurrentThemeName()).isEqualTo("Neon Arcade");
@@ -101,7 +101,7 @@ class LauncherControllerTest {
 
     @Test
     void shouldRequestExitWhenSelectingExitOrPressingQuit() {
-        controller.handleAction(state, LauncherAction.JUMP_6);
+        controller.handleAction(state, LauncherAction.JUMP_8);
         controller.handleAction(state, LauncherAction.SELECT);
         assertThat(state.isExitRequested()).isTrue();
 

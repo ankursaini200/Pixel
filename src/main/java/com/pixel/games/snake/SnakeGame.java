@@ -5,10 +5,12 @@ import com.pixel.engine.GameContext;
 import com.pixel.engine.GameInput;
 import com.pixel.engine.GameLoopMode;
 import com.pixel.engine.GameMode;
+import com.pixel.engine.GameOutcomeReport;
 import com.pixel.engine.GameRenderer;
 import org.springframework.stereotype.Component;
 
 import java.util.EnumSet;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -23,6 +25,9 @@ public class SnakeGame implements ArcadeGame {
     private SnakeEngine engine;
     private GameContext context;
     private int sessionHighScore = 0;
+    private long startNanos = 0L;
+    private int roundCounter = 0;
+    private boolean resultReported = false;
 
     @Override
     public String getId() {
@@ -64,6 +69,9 @@ public class SnakeGame implements ArcadeGame {
         this.context = context;
         this.engine = new SnakeEngine();
         this.engine.setHighScore(sessionHighScore);
+        this.startNanos = System.nanoTime();
+        this.roundCounter++;
+        this.resultReported = false;
     }
 
     @Override
@@ -77,6 +85,7 @@ public class SnakeGame implements ArcadeGame {
             sessionHighScore = engine.getHighScore();
         }
         if (!wasGameOver && engine.isGameOver() && context != null) {
+            reportOutcome(GameOutcomeReport.Outcome.COMPLETED);
             context.requestFinish();
         }
     }
@@ -123,5 +132,29 @@ public class SnakeGame implements ArcadeGame {
         if (engine != null && engine.getHighScore() > sessionHighScore) {
             sessionHighScore = engine.getHighScore();
         }
+        if (engine != null && !resultReported) {
+            reportOutcome(GameOutcomeReport.Outcome.INTERRUPTED);
+        }
+    }
+
+    private void reportOutcome(GameOutcomeReport.Outcome outcome) {
+        if (resultReported || context == null || engine == null) {
+            return;
+        }
+        resultReported = true;
+        long durationSec = Math.max(0L, (System.nanoTime() - startNanos) / 1_000_000_000L);
+        int foodEaten = engine.getScore() / SnakeConfig.POINTS_PER_FOOD;
+        context.reportResult(new GameOutcomeReport(
+                context.getSessionId() + "-" + roundCounter,
+                GAME_ID,
+                context.getMode(),
+                engine.getScore(),
+                durationSec,
+                outcome,
+                Map.of(
+                        "snakeLength", engine.getSnake().length(),
+                        "foodEaten", foodEaten
+                )
+        ));
     }
 }

@@ -29,9 +29,10 @@ public class MenuComponent {
 
         LauncherMenu[] items = LauncherMenu.values();
         int startRow = y + 2;
+        int step = (height - 6 >= items.length * 2) ? 2 : 1;
 
         for (int i = 0; i < items.length; i++) {
-            int row = startRow + (i * 2);
+            int row = startRow + (i * step);
             if (row >= y + height - 2) {
                 break;
             }
@@ -57,7 +58,7 @@ public class MenuComponent {
 
         // Subtle status footer inside sidebar
         int infoRow = y + height - 3;
-        if (infoRow > startRow + items.length * 2) {
+        if (infoRow > startRow + items.length * step) {
             tg.setBackgroundColor(palette.background());
             tg.setForegroundColor(palette.borderMuted());
             tg.putString(x + 2, infoRow - 1, "─".repeat(Math.max(0, width - 4)));

@@ -142,6 +142,8 @@ public class LanternaGameRenderer implements GameRenderer {
             case BRIGHT_CYAN -> TextColor.ANSI.CYAN_BRIGHT;
             case YELLOW -> TextColor.ANSI.YELLOW_BRIGHT;
             case RED -> TextColor.ANSI.RED_BRIGHT;
+            case BLUE -> TextColor.ANSI.BLUE_BRIGHT;
+            case MAGENTA -> TextColor.ANSI.MAGENTA_BRIGHT;
             case DEFAULT -> fallback;
         };
     }

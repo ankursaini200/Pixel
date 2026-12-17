@@ -81,9 +81,16 @@ public class Launcher {
 
             Optional<KeyStroke> keyOpt = terminalManager.pollInput();
             while (keyOpt.isPresent()) {
-                Optional<LauncherAction> actionOpt = terminalManager.mapKeyStroke(keyOpt.get());
-                if (actionOpt.isPresent() && controller.handleAction(state, actionOpt.get())) {
+                KeyStroke keyStroke = keyOpt.get();
+                if (keyStroke.getKeyType() == com.googlecode.lanterna.input.KeyType.Character
+                        && !keyStroke.isCtrlDown()
+                        && controller.handleCharacterInput(state, keyStroke.getCharacter())) {
                     dirty = true;
+                } else {
+                    Optional<LauncherAction> actionOpt = terminalManager.mapKeyStroke(keyStroke);
+                    if (actionOpt.isPresent() && controller.handleAction(state, actionOpt.get())) {
+                        dirty = true;
+                    }
                 }
                 if (state.isExitRequested()) {
                     break;
@@ -98,7 +105,7 @@ public class Launcher {
             if (state.getPendingLaunchRequest() != null) {
                 LauncherState.LaunchRequest request = state.getPendingLaunchRequest();
                 state.setPendingLaunchRequest(null);
-                launchGameSession(request, state.getCurrentThemeName());
+                launchGameSession(state, request);
                 dirty = true;
                 continue;
             }
@@ -127,7 +134,8 @@ public class Launcher {
         }
     }
 
-    private void launchGameSession(LauncherState.LaunchRequest request, String themeName) {
+    private void launchGameSession(LauncherState state, LauncherState.LaunchRequest request) {
+        String themeName = state.getCurrentThemeName();
         LanternaGameRenderer gameRenderer = new LanternaGameRenderer(terminalManager.getScreen(), themeName);
         GameInputSource inputSource = () -> {
             try {
@@ -143,7 +151,8 @@ public class Launcher {
                 request.mode(),
                 gameRenderer,
                 inputSource,
-                themeName
+                themeName,
+                report -> controller.onGameCompleted(state, report)
         );
     }
 }

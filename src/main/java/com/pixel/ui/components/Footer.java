@@ -42,17 +42,22 @@ public class Footer {
     }
 
     private String resolveShortcuts(LauncherState state) {
-        if (state.hasUnavailableGameNotice()) {
-            return "[Enter/Esc] Close Notice";
+        if (!state.getNotifications().isEmpty() || state.hasUnavailableGameNotice()) {
+            return "[Enter/Esc] Dismiss";
+        }
+        if (state.getProfileModalMode() != LauncherState.ProfileModalMode.NONE) {
+            return "[Type] Input  [Enter] Confirm  [Esc] Cancel";
         }
         if (state.getFocusPane() == LauncherState.FocusPane.CONTENT) {
-            if (state.getActiveSection() == LauncherMenu.GAMES) {
-                return "[↑↓←→] Select Game  [Enter] Launch  [Tab/Esc] Back to Menu  [q] Quit";
-            }
-            if (state.getActiveSection() == LauncherMenu.SETTINGS) {
-                return "[↑↓] Select Option  [Enter/←→] Change  [Tab/Esc] Back to Menu  [q] Quit";
-            }
+            return switch (state.getActiveSection()) {
+                case GAMES -> "[↑↓←→] Select Game  [Enter] Launch  [Tab/Esc] Menu  [q] Quit";
+                case PROFILES -> "[↑↓] Select  [Enter] Switch  [N] New  [R] Rename  [D] Delete  [Esc] Menu";
+                case ACHIEVEMENTS -> "[↑↓] Scroll  [Tab/Esc] Menu  [q] Quit";
+                case LEADERBOARD -> "[←→] Filter Game  [Tab/Esc] Menu  [q] Quit";
+                case SETTINGS -> "[↑↓] Option  [Enter/←→] Change  [Tab/Esc] Menu  [q] Quit";
+                default -> "[↑↓] Navigate  [Enter] Select  [1-8] Jump  [Esc] Home  [q] Quit";
+            };
         }
-        return "[↑↓] Navigate  [Enter] Select  [1-6] Jump  [Esc] Home  [q] Quit";
+        return "[↑↓] Navigate  [Enter] Select  [1-8] Jump  [Esc] Home  [q] Quit";
     }
 }

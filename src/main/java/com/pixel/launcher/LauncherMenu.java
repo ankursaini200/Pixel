@@ -5,11 +5,13 @@ package com.pixel.launcher;
  */
 public enum LauncherMenu {
     HOME("HOME", "1", "Overview & platform status"),
-    GAMES("GAMES", "2", "Browse the arcade catalog"),
-    STATISTICS("STATISTICS", "3", "Player metrics & records"),
-    ACHIEVEMENTS("ACHIEVEMENTS", "4", "Unlocked badges & milestones"),
-    SETTINGS("SETTINGS", "5", "Display, animations & terminal info"),
-    EXIT("EXIT", "6", "Close PIXEL safely");
+    GAMES("GAMES", "2", "Browse & launch games"),
+    PROFILES("PROFILES", "3", "Manage local player profiles"),
+    STATISTICS("STATISTICS", "4", "Player metrics & match history"),
+    ACHIEVEMENTS("ACHIEVEMENTS", "5", "Unlocked badges & progress"),
+    LEADERBOARD("LEADERBOARD", "6", "Local high-score rankings"),
+    SETTINGS("SETTINGS", "7", "Display, animations & sound"),
+    EXIT("EXIT", "8", "Close PIXEL safely");
 
     private final String label;
     private final String shortcut;

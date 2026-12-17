@@ -5,10 +5,12 @@ import com.pixel.engine.GameContext;
 import com.pixel.engine.GameInput;
 import com.pixel.engine.GameLoopMode;
 import com.pixel.engine.GameMode;
+import com.pixel.engine.GameOutcomeReport;
 import com.pixel.engine.GameRenderer;
 import org.springframework.stereotype.Component;
 
 import java.util.EnumSet;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -22,6 +24,9 @@ public class TicTacToeGame implements ArcadeGame {
     private final TicTacToeEngine engine = new TicTacToeEngine();
     private final TicTacToeRenderer tttRenderer = new TicTacToeRenderer();
     private GameContext context;
+    private long startNanos = 0L;
+    private int roundCounter = 0;
+    private boolean resultReported = false;
 
     @Override
     public String getId() {
@@ -61,6 +66,9 @@ public class TicTacToeGame implements ArcadeGame {
     @Override
     public void initialize(GameContext context) {
         this.context = context;
+        this.startNanos = System.nanoTime();
+        this.roundCounter++;
+        this.resultReported = false;
         if (engine.getMode() == context.getMode() && !engine.isSelectingDifficulty() && engine.getResult().isTerminal()) {
             engine.startRematch();
         } else {
@@ -71,6 +79,7 @@ public class TicTacToeGame implements ArcadeGame {
     @Override
     public void update() {
         if (engine.getResult().isTerminal() && context != null) {
+            reportTerminalOutcome();
             context.requestFinish();
         }
     }
@@ -144,5 +153,33 @@ public class TicTacToeGame implements ArcadeGame {
     @Override
     public void shutdown() {
         engine.setPaused(false);
+    }
+
+    private void reportTerminalOutcome() {
+        if (resultReported || context == null) {
+            return;
+        }
+        resultReported = true;
+        long durationSec = Math.max(0L, (System.nanoTime() - startNanos) / 1_000_000_000L);
+        GameOutcomeReport.Outcome outcome = switch (engine.getResult()) {
+            case X_WINS -> GameOutcomeReport.Outcome.WIN;
+            case O_WINS -> GameOutcomeReport.Outcome.LOSS;
+            case DRAW -> GameOutcomeReport.Outcome.DRAW;
+            case IN_PROGRESS -> GameOutcomeReport.Outcome.INTERRUPTED;
+        };
+        int score = outcome == GameOutcomeReport.Outcome.WIN ? 100 : (outcome == GameOutcomeReport.Outcome.DRAW ? 50 : 0);
+        int hardWin = (context.getMode() == GameMode.HUMAN_VS_COMPUTER
+                && outcome == GameOutcomeReport.Outcome.WIN
+                && engine.getDifficulty() == Difficulty.HARD) ? 1 : 0;
+
+        context.reportResult(new GameOutcomeReport(
+                context.getSessionId() + "-" + roundCounter,
+                GAME_ID,
+                context.getMode(),
+                score,
+                durationSec,
+                outcome,
+                Map.of("aiHardWin", hardWin)
+        ));
     }
 }

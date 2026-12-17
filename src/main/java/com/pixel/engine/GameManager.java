@@ -2,6 +2,8 @@ package com.pixel.engine;
 
 import org.springframework.stereotype.Service;
 
+import java.util.function.Consumer;
+
 /**
  * Central coordinator for game sessions, lifecycle transitions, input forwarding, and cleanup.
  */
@@ -20,6 +22,16 @@ public class GameManager {
             GameRenderer renderer,
             String themeName
     ) {
+        return createAndStartSession(gameId, mode, renderer, themeName, report -> {});
+    }
+
+    public GameSession createAndStartSession(
+            String gameId,
+            GameMode mode,
+            GameRenderer renderer,
+            String themeName,
+            Consumer<GameOutcomeReport> resultConsumer
+    ) {
         ArcadeGame game = gameRegistry.findById(gameId)
                 .orElseThrow(() -> new GameEngineException("Game not found in registry: " + gameId));
 
@@ -30,7 +42,8 @@ public class GameManager {
                 renderer,
                 themeName,
                 () -> finishSession(session),
-                session::requestExit
+                session::requestExit,
+                resultConsumer
         );
         session.setContext(context);
 
@@ -47,7 +60,18 @@ public class GameManager {
             GameInputSource inputSource,
             String themeName
     ) {
-        GameSession session = createAndStartSession(gameId, mode, renderer, themeName);
+        runInteractiveSession(gameId, mode, renderer, inputSource, themeName, report -> {});
+    }
+
+    public void runInteractiveSession(
+            String gameId,
+            GameMode mode,
+            GameRenderer renderer,
+            GameInputSource inputSource,
+            String themeName,
+            Consumer<GameOutcomeReport> resultConsumer
+    ) {
+        GameSession session = createAndStartSession(gameId, mode, renderer, themeName, resultConsumer);
         GameLoop loop = new GameLoop(session, renderer, inputSource, this::handleInput);
 
         try {

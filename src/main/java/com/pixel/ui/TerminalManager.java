@@ -103,6 +103,7 @@ public class TerminalManager {
             case ArrowRight -> Optional.of(LauncherAction.MOVE_RIGHT);
             case Enter -> Optional.of(LauncherAction.SELECT);
             case Escape -> Optional.of(LauncherAction.BACK);
+            case Backspace -> Optional.of(LauncherAction.BACKSPACE);
             case Tab -> Optional.of(LauncherAction.TOGGLE_FOCUS);
             case EOF -> Optional.of(LauncherAction.QUIT);
             case Character -> mapCharacterKey(key.getCharacter());
@@ -123,6 +124,8 @@ public class TerminalManager {
             case '4' -> Optional.of(LauncherAction.JUMP_4);
             case '5' -> Optional.of(LauncherAction.JUMP_5);
             case '6' -> Optional.of(LauncherAction.JUMP_6);
+            case '7' -> Optional.of(LauncherAction.JUMP_7);
+            case '8' -> Optional.of(LauncherAction.JUMP_8);
             default -> Optional.empty();
         };
     }

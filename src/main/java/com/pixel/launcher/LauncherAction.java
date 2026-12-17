@@ -10,6 +10,7 @@ public enum LauncherAction {
     MOVE_RIGHT,
     SELECT,
     BACK,
+    BACKSPACE,
     TOGGLE_FOCUS,
     QUIT,
     JUMP_1,
@@ -17,5 +18,7 @@ public enum LauncherAction {
     JUMP_3,
     JUMP_4,
     JUMP_5,
-    JUMP_6
+    JUMP_6,
+    JUMP_7,
+    JUMP_8
 }

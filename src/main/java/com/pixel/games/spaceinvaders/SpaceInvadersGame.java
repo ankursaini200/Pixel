@@ -5,10 +5,12 @@ import com.pixel.engine.GameContext;
 import com.pixel.engine.GameInput;
 import com.pixel.engine.GameLoopMode;
 import com.pixel.engine.GameMode;
+import com.pixel.engine.GameOutcomeReport;
 import com.pixel.engine.GameRenderer;
 import org.springframework.stereotype.Component;
 
 import java.util.EnumSet;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -24,6 +26,9 @@ public class SpaceInvadersGame implements ArcadeGame {
     private GameContext context;
     private int sessionHighScore = 0;
     private long lastUpdateNanos = 0L;
+    private long startNanos = 0L;
+    private int roundCounter = 0;
+    private boolean resultReported = false;
 
     @Override
     public String getId() {
@@ -72,6 +77,9 @@ public class SpaceInvadersGame implements ArcadeGame {
         this.engine = new SpaceInvadersEngine(targetW, targetH, SpaceInvadersConfig.WAVES_BEFORE_BOSS, new java.util.Random());
         this.engine.getScoreManager().setHighScore(sessionHighScore);
         this.lastUpdateNanos = System.nanoTime();
+        this.startNanos = this.lastUpdateNanos;
+        this.roundCounter++;
+        this.resultReported = false;
     }
 
     @Override
@@ -89,6 +97,9 @@ public class SpaceInvadersGame implements ArcadeGame {
             sessionHighScore = engine.getScoreManager().getHighScore();
         }
         if (!wasTerminal && engine.isTerminalState() && context != null) {
+            reportOutcome(engine.getState() == SpaceInvadersState.VICTORY
+                    ? GameOutcomeReport.Outcome.WIN
+                    : GameOutcomeReport.Outcome.LOSS);
             context.requestFinish();
         }
     }
@@ -138,5 +149,28 @@ public class SpaceInvadersGame implements ArcadeGame {
         if (engine != null && engine.getScoreManager().getHighScore() > sessionHighScore) {
             sessionHighScore = engine.getScoreManager().getHighScore();
         }
+        if (engine != null && !resultReported) {
+            reportOutcome(GameOutcomeReport.Outcome.INTERRUPTED);
+        }
+    }
+
+    private void reportOutcome(GameOutcomeReport.Outcome outcome) {
+        if (resultReported || context == null || engine == null) {
+            return;
+        }
+        resultReported = true;
+        long durationSec = Math.max(0L, (System.nanoTime() - startNanos) / 1_000_000_000L);
+        context.reportResult(new GameOutcomeReport(
+                context.getSessionId() + "-" + roundCounter,
+                GAME_ID,
+                context.getMode(),
+                engine.getScoreManager().getScore(),
+                durationSec,
+                outcome,
+                Map.of(
+                        "wave", engine.getWaveManager().getCurrentWave(),
+                        "enemiesDestroyed", engine.getScoreManager().getEnemiesDestroyed()
+                )
+        ));
     }
 }

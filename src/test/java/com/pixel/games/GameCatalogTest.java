@@ -22,9 +22,9 @@ class GameCatalogTest {
                         "Snake",
                         "Tic-Tac-Toe",
                         "Space Invaders",
-                        "Dungeon Crawler",
-                        "Minesweeper",
-                        "Blackjack"
+                        "Roguelike Arena",
+                        "Connect Four",
+                        "Tetris"
                 );
     }
 

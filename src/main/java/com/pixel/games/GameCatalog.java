@@ -52,24 +52,24 @@ public class GameCatalog {
                         GameStatus.COMING_SOON
                 ),
                 new GameEntry(
-                        "dungeon-crawler",
-                        "Dungeon Crawler",
+                        "roguelike-arena",
+                        "Roguelike Arena",
                         "Roguelike",
-                        "Explore procedural ASCII depths, loot gear, and survive.",
+                        "Turn-based grid survival with loot, abilities & boss waves.",
                         GameStatus.COMING_SOON
                 ),
                 new GameEntry(
-                        "minesweeper",
-                        "Minesweeper",
+                        "connect-four",
+                        "Connect Four",
+                        "Strategy",
+                        "Drop tokens into a 7x6 grid and connect four in a row.",
+                        GameStatus.COMING_SOON
+                ),
+                new GameEntry(
+                        "tetris",
+                        "Tetris",
                         "Puzzle",
-                        "Clear the hidden minefield using logic and deduction.",
-                        GameStatus.COMING_SOON
-                ),
-                new GameEntry(
-                        "blackjack",
-                        "Blackjack",
-                        "Card Game",
-                        "Beat the dealer to 21 without busting your hand.",
+                        "Classic 10x20 falling-block puzzle with 7-bag, hold & ghost.",
                         GameStatus.COMING_SOON
                 )
         );

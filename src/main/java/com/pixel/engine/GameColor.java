@@ -13,5 +13,7 @@ public enum GameColor {
     CYAN,
     BRIGHT_CYAN,
     YELLOW,
-    RED
+    RED,
+    BLUE,
+    MAGENTA
 }

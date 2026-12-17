@@ -46,14 +46,14 @@ class Phase3IntegrationTest {
 
         List<GameEntry> allGames = gameCatalog.getAllGames();
         assertThat(allGames).hasSize(6);
-        assertThat(gameCatalog.getImplementedGamesCount()).isEqualTo(3);
+        assertThat(gameCatalog.getImplementedGamesCount()).isEqualTo(6);
 
         assertThat(gameCatalog.findById("snake")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
         assertThat(gameCatalog.findById("tic-tac-toe")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
         assertThat(gameCatalog.findById("space-invaders")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
-        assertThat(gameCatalog.findById("dungeon-crawler")).get().extracting(GameEntry::isAvailable).isEqualTo(false);
-        assertThat(gameCatalog.findById("minesweeper")).get().extracting(GameEntry::isAvailable).isEqualTo(false);
-        assertThat(gameCatalog.findById("blackjack")).get().extracting(GameEntry::isAvailable).isEqualTo(false);
+        assertThat(gameCatalog.findById("roguelike-arena")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
+        assertThat(gameCatalog.findById("connect-four")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
+        assertThat(gameCatalog.findById("tetris")).get().extracting(GameEntry::isAvailable).isEqualTo(true);
     }
 
     @Test
