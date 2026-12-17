@@ -82,19 +82,21 @@ To uninstall:
 
 ### Option 2: Run Directly with Docker or Docker Compose
 
-```bash
-docker compose run --rm pixel
-```
-
-Or build and run manually:
+Run the published GHCR beta image directly:
 
 ```bash
-docker build -t pixel:0.1.0-beta .
+docker pull ghcr.io/ankursaini200/pixel:0.1.0-beta
 docker run --rm -it \
   -v pixel_data:/data \
   -e TERM="${TERM:-xterm-256color}" \
   -e COLORTERM="${COLORTERM:-truecolor}" \
-  pixel:0.1.0-beta
+  ghcr.io/ankursaini200/pixel:0.1.0-beta
+```
+
+Or build and run locally with Docker Compose:
+
+```bash
+docker compose run --rm pixel
 ```
 
 See [DOCKER.md](DOCKER.md) for volume management, environment variables, and TTY/color troubleshooting.

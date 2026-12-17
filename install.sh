@@ -27,7 +27,8 @@ fi
 
 echo "Pulling PIXEL Docker image (${IMAGE_REF})..."
 if ! docker pull "${IMAGE_REF}"; then
-    echo "Pull failed or offline; building ${IMAGE_REF} locally from ${SCRIPT_DIR}..."
+    echo "Warning: Could not pull ${IMAGE_REF} (offline or registry unavailable)." >&2
+    echo "Falling back to local build from ${SCRIPT_DIR}; image may differ from the published release." >&2
     docker build -t "${IMAGE_REF}" "${SCRIPT_DIR}"
 fi
 
