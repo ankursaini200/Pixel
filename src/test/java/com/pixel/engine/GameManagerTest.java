@@ -141,4 +141,40 @@ class GameManagerTest {
 
         assertThat(updateCount.get()).isEqualTo(1);
     }
+
+    @Test
+    void shouldRenderInitialFrameImmediatelyForRealTimeGameWithLongTickInterval() {
+        AtomicInteger renderCount = new AtomicInteger(0);
+        java.util.concurrent.atomic.AtomicBoolean rendered = new java.util.concurrent.atomic.AtomicBoolean(false);
+        ArcadeGame slowRealTimeGame = new ArcadeGame() {
+            @Override public String getId() { return "slow-rt"; }
+            @Override public String getName() { return "Slow RT"; }
+            @Override public String getCategory() { return "Test"; }
+            @Override public String getDescription() { return "Tests initial frame"; }
+            @Override public Set<GameMode> getSupportedModes() { return Set.of(GameMode.SINGLE_PLAYER); }
+            @Override public GameLoopMode getLoopMode() { return GameLoopMode.REAL_TIME; }
+            @Override public int getTickIntervalMs() { return 5000; }
+            @Override public void initialize(GameContext context) {}
+            @Override public void update() {}
+            @Override public void render(GameRenderer renderer) {
+                renderCount.incrementAndGet();
+                rendered.set(true);
+            }
+            @Override public void handleInput(GameInput input) {}
+            @Override public void pause() {}
+            @Override public void resume() {}
+            @Override public void shutdown() {}
+        };
+        registry.register(slowRealTimeGame);
+
+        gameManager.runInteractiveSession(
+                "slow-rt",
+                GameMode.SINGLE_PLAYER,
+                mockRenderer,
+                () -> rendered.get() ? Optional.of(GameInput.of(GameInput.Key.ESCAPE)) : Optional.empty(),
+                "Neon Arcade"
+        );
+
+        assertThat(renderCount.get()).isGreaterThanOrEqualTo(1);
+    }
 }

@@ -53,6 +53,27 @@ class ScreenRendererTest {
     }
 
     @Test
+    void shouldRenderUpdatedHomeOnboardingCopyWithoutStalePlaceholders() throws IOException {
+        var terminal = new DefaultVirtualTerminal(new TerminalSize(100, 32));
+        try (Screen screen = new TerminalScreen(terminal)) {
+            screen.startScreen();
+            LauncherState state = new LauncherState();
+            state.setActiveSection(LauncherMenu.HOME);
+            renderer.render(screen, state);
+            screen.refresh();
+
+            StringBuilder allText = new StringBuilder();
+            for (int r = 0; r < 32; r++) {
+                for (int c = 0; c < 100; c++) {
+                    allText.append(screen.getFrontCharacter(c, r).getCharacterString());
+                }
+            }
+            assertThat(allText.toString()).contains("GAMES to play");
+            assertThat(allText.toString()).doesNotContain("upcoming arcade titles");
+        }
+    }
+
+    @Test
     void shouldRenderSmallTerminalWarningGracefully() throws IOException {
         var terminal = new DefaultVirtualTerminal(new TerminalSize(40, 10));
         try (Screen screen = new TerminalScreen(terminal)) {

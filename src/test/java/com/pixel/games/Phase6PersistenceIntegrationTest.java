@@ -112,6 +112,8 @@ class Phase6PersistenceIntegrationTest {
         assertThat(p2Stats.getTotalGamesPlayed()).isZero();
         List<PlayerAchievement> p2Ach = achievementService.getPlayerAchievements(p2);
         assertThat(p2Ach).noneMatch(PlayerAchievement::isUnlocked);
+        assertThat(p2Ach).anyMatch(pa -> "pac-man".equals(pa.getAchievement().getGameId()));
+        assertThat(p2Ach).noneMatch(pa -> "roguelike-arena".equals(pa.getAchievement().getGameId()));
     }
 
     @Test

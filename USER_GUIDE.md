@@ -32,5 +32,5 @@ Open `[3] PROFILES`:
   - **Snake**: `Arrows` / `WASD` to steer.
   - **Tic-Tac-Toe & Connect Four**: `Arrows` / `WASD` + `Enter`/`Space` (or `1`–`9` / `1`–`7`).
   - **Space Invaders**: `←` / `→` (`A` / `D`) to move, `Space` to fire.
-  - **Roguelike Arena**: `WASD` / `Arrows` to move/bump, `Space` to strike, `E` for Whirlwind, `H` for Second Wind, `I` for Inventory.
+  - **PAC-MAN**: `Arrows` / `WASD` to move (with buffered turning), `P` pause, `R` restart.
   - **Tetris**: `←` / `→` move, `↓` soft drop, `Space` hard drop, `↑` / `X` rotate CW, `Z` rotate CCW, `C` hold piece.

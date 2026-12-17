@@ -83,17 +83,6 @@ public class AchievementService {
                         "Reach Wave 3 in Space Invaders.", 3,
                         (s, r) -> s.getSiHighestWave()),
 
-                // Roguelike Arena
-                new AchievementDefinition("RA_ROOKIE", "roguelike-arena", "Arena Rookie",
-                        "Complete your first wave in Roguelike Arena.", 1,
-                        (s, r) -> s.getRaHighestWave() >= 2 ? 1 : ("roguelike-arena".equals(r.gameId()) ? r.metric("wavesCleared") : 0)),
-                new AchievementDefinition("RA_HUNTER_50", "roguelike-arena", "Monster Hunter",
-                        "Defeat 50 enemies in Roguelike Arena.", 50,
-                        (s, r) -> s.getRaEnemiesDefeated()),
-                new AchievementDefinition("RA_BOSS_SLAYER", "roguelike-arena", "Boss Slayer",
-                        "Defeat your first Arena Boss.", 1,
-                        (s, r) -> s.getRaBossesDefeated()),
-
                 // PAC-MAN
                 new AchievementDefinition("PACMAN_GHOST_EATER", "pac-man", "Ghost Chaser",
                         "Eat your first frightened ghost in PAC-MAN.", 1,
@@ -196,6 +185,9 @@ public class AchievementService {
         List<Achievement> all = achievementRepository.findAllByOrderByIdAsc();
         List<PlayerAchievement> result = new ArrayList<>(all.size());
         for (Achievement achievement : all) {
+            if (!definitionsByCode.containsKey(achievement.getCode())) {
+                continue;
+            }
             PlayerAchievement pa = playerAchievementRepository
                     .findByPlayerIdAndAchievementId(player.getId(), achievement.getId())
                     .orElseGet(() -> playerAchievementRepository.save(new PlayerAchievement(player, achievement)));

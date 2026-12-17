@@ -13,7 +13,7 @@
   1. **Snake** — Real-time arcade survival with dynamic speed progression.
   2. **Tic-Tac-Toe** — Human vs Human and Human vs Computer (Easy, Medium, Hard Minimax + Alpha-Beta Pruning).
   3. **Space Invaders** — Real-time wave shooter with 3 enemy archetypes, formation patterns, and a multi-pattern Boss fight.
-  4. **Roguelike Arena** — Turn-based grid survival with weapons, abilities, XP leveling, loot drops, and Boss waves.
+  4. **PAC-MAN** — Classic maze chase with 4 distinct ghost AIs, power pellets, bonus fruits, and solvable multi-level mazes.
   5. **Connect Four** — 7x6 gravity board with Human vs Human and Minimax Alpha-Beta AI.
   6. **Tetris** — 10x20 playfield with 7-bag randomizer, SRS-style wall kicks, ghost piece, hold slot, and level progression.
 - **Local Player Profiles**: Create, switch, rename, and delete local profiles with isolated stats and settings.
