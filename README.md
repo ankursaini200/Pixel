@@ -1,6 +1,10 @@
-# PIXEL
+<p align="center">
+  <img src="docs/images/pixel-icon.png" alt="PIXEL Icon" width="160" />
+</p>
 
-> *Games live beyond the GUI.*
+<h1 align="center">PIXEL</h1>
+
+<p align="center"><em>Games live beyond the GUI.</em></p>
 
 **PIXEL** is an offline-first, modular terminal gaming platform built with **Java 21**, **Spring Boot** (non-web CLI), **Lanterna**, **SQLite**, and **Flyway**.
 
