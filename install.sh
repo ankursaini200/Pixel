@@ -3,14 +3,14 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INSTALL_BIN="${HOME}/.local/bin"
-IMAGE_TAG="pixel:0.1.0"
+IMAGE_REF="${PIXEL_IMAGE:-ghcr.io/ankursaini200/pixel:0.1.0-beta}"
 VOLUME_NAME="pixel_data"
 
 if [[ "${1:-}" == "--uninstall" ]]; then
     rm -f "${INSTALL_BIN}/pixel"
     echo "PIXEL launcher removed from ${INSTALL_BIN}/pixel."
-    echo "Docker volume '${VOLUME_NAME}' and image '${IMAGE_TAG}' were preserved."
-    echo "To remove them too: docker volume rm ${VOLUME_NAME} && docker rmi ${IMAGE_TAG} pixel:latest"
+    echo "Docker volume '${VOLUME_NAME}' and image '${IMAGE_REF}' were preserved."
+    echo "To remove them too: docker volume rm ${VOLUME_NAME} && docker rmi ${IMAGE_REF}"
     exit 0
 fi
 
@@ -25,14 +25,17 @@ if ! docker info >/dev/null 2>&1; then
     exit 1
 fi
 
-echo "Building PIXEL Docker image (${IMAGE_TAG})..."
-docker build -t "${IMAGE_TAG}" -t pixel:latest "${SCRIPT_DIR}"
+echo "Pulling PIXEL Docker image (${IMAGE_REF})..."
+if ! docker pull "${IMAGE_REF}"; then
+    echo "Pull failed or offline; building ${IMAGE_REF} locally from ${SCRIPT_DIR}..."
+    docker build -t "${IMAGE_REF}" "${SCRIPT_DIR}"
+fi
 
 echo "Ensuring persistent volume (${VOLUME_NAME}) exists..."
 docker volume create "${VOLUME_NAME}" >/dev/null
 
 mkdir -p "${INSTALL_BIN}"
-cat > "${INSTALL_BIN}/pixel" <<'EOF'
+cat > "${INSTALL_BIN}/pixel" <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -41,17 +44,17 @@ if ! command -v docker >/dev/null 2>&1; then
     exit 1
 fi
 
-exec docker run --rm -it \
-    -v pixel_data:/data \
-    -e TERM="${TERM:-xterm-256color}" \
-    -e COLORTERM="${COLORTERM:-truecolor}" \
-    pixel:0.1.0 "$@"
+exec docker run --rm -it \\
+    -v ${VOLUME_NAME}:/data \\
+    -e TERM="\${TERM:-xterm-256color}" \\
+    -e COLORTERM="\${COLORTERM:-truecolor}" \\
+    "${IMAGE_REF}" "\$@"
 EOF
 chmod +x "${INSTALL_BIN}/pixel"
 
 echo ""
 echo "PIXEL installed (Docker-backed, no host Java required)!"
 echo "  Command : ${INSTALL_BIN}/pixel"
-echo "  Image   : ${IMAGE_TAG}"
+echo "  Image   : ${IMAGE_REF}"
 echo "  Volume  : ${VOLUME_NAME} -> /data/pixel.db"
 echo "Ensure ${INSTALL_BIN} is in your PATH, then run: pixel"

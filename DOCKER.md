@@ -54,9 +54,9 @@ docker compose run --rm pixel
 ## Updating the Image (Preserving Data)
 
 ```bash
-docker pull ghcr.io/<owner>/pixel:latest
+docker pull ghcr.io/ankursaini200/pixel:0.1.0-beta
 # or rebuild locally:
-docker build -t pixel:0.1.0 -t pixel:latest .
+docker build -t pixel:0.1.0-beta .
 ```
 
 Your data lives in the named volume `pixel_data` and is preserved across image updates and container removals.
