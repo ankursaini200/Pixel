@@ -22,6 +22,34 @@
 
 ---
 
+## Technology Stack
+
+- **Language & Runtime**: Java 21
+- **Application Framework**: Spring Boot 3.5.6 (`spring.main.web-application-type=none`)
+- **Terminal UI**: Lanterna 3.1.5
+- **Persistence**: SQLite (`sqlite-jdbc`), Spring Data JPA / Hibernate, Flyway, Jackson
+- **Testing & Coverage**: JUnit 5, Mockito, AssertJ, JaCoCo
+- **Containerization**: Docker (multi-stage `eclipse-temurin:21-jre-jammy`, non-root `UID 10001`), Docker Compose
+
+---
+
+## Testing
+
+```bash
+./mvnw clean test
+./mvnw verify
+```
+
+JaCoCo coverage reports are generated at `target/site/jacoco/index.html`.
+
+---
+
+## Architecture Overview
+
+PIXEL separates terminal rendering (`com.pixel.ui`), shared engine lifecycle (`com.pixel.engine`), individual games (`com.pixel.games.*`), launcher navigation (`com.pixel.launcher`), and SQLite persistence (`com.pixel.persistence`). See [ARCHITECTURE.md](ARCHITECTURE.md) for the full design.
+
+---
+
 ## Requirements
 
 - **Java 21+** (e.g. Arch Linux: `sudo pacman -S jdk21-openjdk`)
@@ -101,6 +129,21 @@ java -jar target/pixel-0.1.0.jar
 
 - **Database**: `~/.pixel/pixel.db` (auto-created and migrated via Flyway on first launch).
 - **Backup**: `cp ~/.pixel/pixel.db ~/.pixel/pixel.db.bak`
+
+---
+
+## Known Limitations
+
+- **External JAR Plugins**: Dynamic third-party JAR plugin loading is planned for a future release and is not enabled in `v0.1.0-beta`.
+- **Interactive TTY**: Requires a real UTF-8 terminal (or Docker `-it` allocation); non-interactive piped shells cannot render the Lanterna UI.
+- **Audio**: Sound toggle persists in settings, but terminal audio playback is not implemented.
+
+---
+
+## Reporting Bugs & Contributing
+
+- Open an issue on [GitHub Issues](https://github.com/ankursaini200/Pixel/issues) with your OS, Java/Docker version, terminal emulator, and reproduction steps.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting pull requests.
 
 ---
 

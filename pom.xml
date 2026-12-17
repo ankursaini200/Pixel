@@ -15,7 +15,7 @@
     <artifactId>pixel</artifactId>
     <version>0.1.0</version>
     <name>PIXEL</name>
-    <description>PIXEL — Modular Terminal Gaming Platform (Phase 1: Foundation and Terminal UI)</description>
+    <description>PIXEL — Modular Terminal Gaming Platform</description>
 
     <properties>
         <java.version>21</java.version>

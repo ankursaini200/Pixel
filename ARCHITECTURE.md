@@ -9,7 +9,7 @@ PIXEL is a standalone, non-web Spring Boot 3.5 CLI application (`spring.main.web
 - `com.pixel.common` — Application constants (`AppConstants`).
 - `com.pixel.config` — `TerminalConfig` and `DatabaseConfig` (ensures `~/.pixel` exists before DataSource init).
 - `com.pixel.engine` — Core game engine (`ArcadeGame`, `GameContext`, `GameManager`, `GameRegistry`, `GameSession`, `GameLoop`, `GameState`, `GameInput`, `GameRenderer`, `GameOutcomeReport`).
-- `com.pixel.games.*` — Six self-contained games (`snake`, `tictactoe`, `spaceinvaders`, `roguelikearena`, `connectfour`, `tetris`) plus `GameCatalog`.
+- `com.pixel.games.*` — Six active self-contained games (`snake`, `tictactoe`, `spaceinvaders`, `pacman`, `connectfour`, `tetris`) plus `GameCatalog` (legacy `roguelikearena` classes remain unregistered for backward migration compatibility).
 - `com.pixel.launcher` — Launcher navigation state (`LauncherMenu`, `LauncherState`, `LauncherController`, `Launcher`).
 - `com.pixel.ui` — Lanterna adapters (`TerminalManager`, `ScreenRenderer`, `LanternaGameRenderer`, `LanternaInputTranslator`, `ThemePalette`, `components/*`).
 - `com.pixel.persistence` — JPA entities, Spring Data repositories, and transactional services (`PlayerProfileService`, `ScorePersistenceService`, `AchievementService`, `LeaderboardService`, `SettingsPersistenceService`, `GameSaveService`).
@@ -33,7 +33,7 @@ CREATED ──▶ INITIALIZED ──▶ RUNNING ◀──▶ PAUSED
 1. A game finishes (or exits early) and emits a `GameOutcomeReport` via `GameContext.reportResult(...)`.
 2. `Launcher` forwards the report to `ScorePersistenceService.recordGameOutcome(...)` inside a `@Transactional` boundary.
 3. `ScorePersistenceService` deduplicates by `sessionId`, writes `game_scores` and `game_history`, updates `player_statistics`, and invokes `AchievementService.evaluateAfterGame(...)`.
-4. Flyway (`src/main/resources/db/migration/V1__init_pixel_schema.sql`) manages schema migrations against `~/.pixel/pixel.db` with `PRAGMA foreign_keys = ON;`.
+4. Flyway (`src/main/resources/db/migration/V1__init_pixel_schema.sql`, `V2__add_pacman_stats.sql`) manages schema migrations against `~/.pixel/pixel.db` (or `PIXEL_DATA_DIR`) with `PRAGMA foreign_keys = ON;`.
 
 ## Extension & Future Plugin Architecture
 

@@ -100,30 +100,20 @@ public class GameLoop {
             GameState currentState = session.getState();
             ArcadeGame game = session.getGame();
 
-            if (currentState == GameState.RUNNING) {
-                if (game.getLoopMode() == GameLoopMode.REAL_TIME) {
-                    long now = System.currentTimeMillis();
-                    if (now - lastUpdateAtMs >= game.getTickIntervalMs()) {
-                        lastUpdateAtMs = now;
-                        turnBasedNeedsRender = false;
-                        game.update();
-                        renderFrame(game);
-                    } else if (inputTriggeredUpdate || turnBasedNeedsRender) {
-                        turnBasedNeedsRender = false;
-                        renderFrame(game);
-                    }
-                } else {
-                    // TURN_BASED: update already ran on input; render when dirty or initial frame needed
-                    if (inputTriggeredUpdate || turnBasedNeedsRender) {
-                        turnBasedNeedsRender = false;
-                        renderFrame(game);
-                    }
+            boolean shouldRender = inputTriggeredUpdate || turnBasedNeedsRender;
+            if (currentState == GameState.RUNNING && game.getLoopMode() == GameLoopMode.REAL_TIME) {
+                long now = System.currentTimeMillis();
+                if (now - lastUpdateAtMs >= game.getTickIntervalMs()) {
+                    lastUpdateAtMs = now;
+                    game.update();
+                    shouldRender = true;
                 }
-            } else if (currentState == GameState.PAUSED || currentState == GameState.FINISHED) {
-                if (inputTriggeredUpdate || turnBasedNeedsRender) {
-                    turnBasedNeedsRender = false;
-                    renderFrame(game);
-                }
+            }
+            if (shouldRender && (currentState == GameState.RUNNING
+                    || currentState == GameState.PAUSED
+                    || currentState == GameState.FINISHED)) {
+                turnBasedNeedsRender = false;
+                renderFrame(game);
             }
         } catch (Exception e) {
             session.requestExit();

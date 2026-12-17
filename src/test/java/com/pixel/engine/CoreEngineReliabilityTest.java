@@ -228,6 +228,18 @@ class CoreEngineReliabilityTest {
         assertThatThrownBy(() -> registry.register(new StubGame("x", GameLoopMode.REAL_TIME, 0)))
                 .isInstanceOf(GameEngineException.class)
                 .hasMessageContaining("tick interval");
+        assertThatThrownBy(() -> registry.register(new StubGame("x1", GameLoopMode.REAL_TIME, 20) {
+            @Override public String getName() { return " "; }
+        })).isInstanceOf(GameEngineException.class).hasMessageContaining("name");
+        assertThatThrownBy(() -> registry.register(new StubGame("x2", GameLoopMode.REAL_TIME, 20) {
+            @Override public String getCategory() { return " "; }
+        })).isInstanceOf(GameEngineException.class).hasMessageContaining("category");
+        assertThatThrownBy(() -> registry.register(new StubGame("x3", GameLoopMode.REAL_TIME, 20) {
+            @Override public String getDescription() { return " "; }
+        })).isInstanceOf(GameEngineException.class).hasMessageContaining("description");
+        assertThatThrownBy(() -> registry.register(new StubGame("x4", GameLoopMode.REAL_TIME, 20) {
+            @Override public Set<GameMode> getSupportedModes() { return Set.of(); }
+        })).isInstanceOf(GameEngineException.class).hasMessageContaining("GameMode");
         assertThat(registry.findById(null)).isEmpty();
         assertThat(registry.findById("  ")).isEmpty();
     }

@@ -2,7 +2,7 @@
 
 All notable changes to **PIXEL** are documented in this file.
 
-## [0.1.0] - 2026-12-17
+## [0.1.0-beta] - 2026-12-17
 
 ### Added
 - **Phase 1**: Non-web Spring Boot CLI foundation, Lanterna 3.1.5 terminal UI, themeable neon palette, resize handling, and graceful `Ctrl+C` cleanup.
