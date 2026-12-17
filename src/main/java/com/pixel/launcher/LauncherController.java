@@ -401,11 +401,11 @@ public class LauncherController {
 
         return switch (action) {
             case MOVE_UP -> {
-                state.setSelectedGameIndex((state.getSelectedGameIndex() - 2 + count) % count);
+                state.setSelectedGameIndex((state.getSelectedGameIndex() - 1 + count) % count);
                 yield true;
             }
             case MOVE_DOWN -> {
-                state.setSelectedGameIndex((state.getSelectedGameIndex() + 2) % count);
+                state.setSelectedGameIndex((state.getSelectedGameIndex() + 1) % count);
                 yield true;
             }
             case MOVE_LEFT -> {
