@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/pixel-icon.png" alt="PIXEL Icon" width="160" />
+  <img src="docs/images/pixel-icon.png?v=2" alt="PIXEL Icon" width="160" />
 </p>
 
 <h1 align="center">PIXEL</h1>
