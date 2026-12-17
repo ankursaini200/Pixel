@@ -239,7 +239,8 @@ public class ScreenRenderer {
             tg.putString(x + 2, row + 1, "No recent sessions recorded yet.");
             if (recentHeight >= 5) {
                 tg.setForegroundColor(palette.secondaryAccent());
-                tg.putString(x + 2, row + 2, "Tip: Open [2] GAMES to preview the 6 upcoming arcade titles.");
+                tg.putString(x + 2, row + 2, MenuComponent.padRight(
+                        "Tip: [2] GAMES to play • [3] PROFILES • [5] ACHIEVEMENTS • [6] LEADERBOARD", width - 4));
             }
         }
     }

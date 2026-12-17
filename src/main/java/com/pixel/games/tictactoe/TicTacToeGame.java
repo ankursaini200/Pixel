@@ -153,6 +153,9 @@ public class TicTacToeGame implements ArcadeGame {
     @Override
     public void shutdown() {
         engine.setPaused(false);
+        if (!resultReported) {
+            reportTerminalOutcome();
+        }
     }
 
     private void reportTerminalOutcome() {

@@ -105,9 +105,11 @@ public class GameLoop {
                     long now = System.currentTimeMillis();
                     if (now - lastUpdateAtMs >= game.getTickIntervalMs()) {
                         lastUpdateAtMs = now;
+                        turnBasedNeedsRender = false;
                         game.update();
                         renderFrame(game);
-                    } else if (inputTriggeredUpdate) {
+                    } else if (inputTriggeredUpdate || turnBasedNeedsRender) {
+                        turnBasedNeedsRender = false;
                         renderFrame(game);
                     }
                 } else {

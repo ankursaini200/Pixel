@@ -1,7 +1,7 @@
 package com.pixel.engine;
 
 /**
- * Terminal-agnostic color tokens for game rendering.
+ * Terminal-agnostic color tokens for PIXEL's neon ASCII arcade palette.
  */
 public enum GameColor {
     DEFAULT,
@@ -13,7 +13,14 @@ public enum GameColor {
     CYAN,
     BRIGHT_CYAN,
     YELLOW,
+    ORANGE,
     RED,
     BLUE,
-    MAGENTA
+    BRIGHT_BLUE,
+    PURPLE,
+    MAGENTA,
+    DIM_BLUE,
+    DIM_CYAN,
+    DIM_PURPLE,
+    DIM_GRAY
 }

@@ -14,7 +14,21 @@ import org.springframework.context.annotation.Profile;
 public class PixelApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(PixelApplication.class, args);
+        try {
+            SpringApplication.run(PixelApplication.class, args);
+        } catch (Exception ex) {
+            System.err.println("PIXEL failed to start: " + extractRootMessage(ex));
+            System.err.println("If your local database (~/.pixel/pixel.db) is corrupted, back it up and remove it to reinitialize.");
+            System.exit(1);
+        }
+    }
+
+    private static String extractRootMessage(Throwable throwable) {
+        Throwable current = throwable;
+        while (current.getCause() != null && current.getCause() != current) {
+            current = current.getCause();
+        }
+        return current.getMessage() != null ? current.getMessage() : current.getClass().getSimpleName();
     }
 
     @Bean

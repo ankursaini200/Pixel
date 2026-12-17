@@ -2,68 +2,103 @@
 
 > *Games live beyond the GUI.*
 
-**PIXEL** is a modular terminal gaming platform built with **Java 21**, **Spring Boot**, **Maven**, and **Lanterna**.
+**PIXEL** is an offline-first, modular terminal gaming platform built with **Java 21**, **Spring Boot** (non-web CLI), **Lanterna**, **SQLite**, and **Flyway**.
 
-This repository currently implements **Phase 1 (Project Foundation & Terminal UI)** and **Phase 2 (Core Game Engine)**.
+---
 
-## Architecture Overview
+## Features
 
-- **Standalone Non-Web CLI**: Spring Boot (`spring.main.web-application-type=none`) provides dependency injection and lifecycle wiring without an embedded web server.
-- **Core Game Engine (`com.pixel.engine`)**:
-  - `ArcadeGame`: Common contract for all games (`initialize`, `update`, `render`, `handleInput`, `pause`, `resume`, `shutdown`).
-  - `GameRegistry`: Spring-managed registry that auto-discovers `ArcadeGame` beans, validates metadata, and prevents duplicate IDs.
-  - `GameManager`: Orchestrates session creation, lifecycle transitions, input routing, and cleanup.
-  - `GameSession`: Tracks session metadata, mode, and validated `GameState` transitions.
-  - `GameLoop`: Single-threaded `ScheduledExecutorService` loop supporting both `REAL_TIME` and `TURN_BASED` games.
-  - `GameInput` & `GameRenderer`: Terminal-agnostic input and rendering abstractions so games never depend on Lanterna directly.
-- **Lanterna Adapters (`com.pixel.ui`)**:
-  - `LanternaGameRenderer` & `LanternaInputTranslator` bridge `GameRenderer` / `GameInput` to Lanterna's `Screen` and `KeyStroke`.
-- **Diagnostic Testbed (`TestLifecycleGame`)**:
-  - Temporary Phase 2 playable game (`engine-test` / *Engine Testbed*) to verify mode selection, real-time ticks, input handling, pause/resume, restart, and returning to the launcher.
+- **Retro Arcade Terminal UI**: Dark theme with `Neon Arcade`, `Cyber Cyan`, and `Matrix Phosphor` palettes, responsive layout, and resize handling.
+- **Six Built-In Playable Games**:
+  1. **Snake** — Real-time arcade survival with dynamic speed progression.
+  2. **Tic-Tac-Toe** — Human vs Human and Human vs Computer (Easy, Medium, Hard Minimax + Alpha-Beta Pruning).
+  3. **Space Invaders** — Real-time wave shooter with 3 enemy archetypes, formation patterns, and a multi-pattern Boss fight.
+  4. **Roguelike Arena** — Turn-based grid survival with weapons, abilities, XP leveling, loot drops, and Boss waves.
+  5. **Connect Four** — 7x6 gravity board with Human vs Human and Minimax Alpha-Beta AI.
+  6. **Tetris** — 10x20 playfield with 7-bag randomizer, SRS-style wall kicks, ghost piece, hold slot, and level progression.
+- **Local Player Profiles**: Create, switch, rename, and delete local profiles with isolated stats and settings.
+- **Statistics, Achievements & Leaderboards**: Persisted in `~/.pixel/pixel.db` via SQLite + Flyway + Spring Data JPA.
+- **100% Offline-First**: No web server, no REST APIs, no cloud accounts, and no external AI dependencies.
 
-## Game Lifecycle
+---
 
-```text
-CREATED ──▶ INITIALIZED ──▶ RUNNING ◀──▶ PAUSED
-                               │            │
-                               ▼            ▼
-                            FINISHED ──▶ SHUTDOWN
-                               │
-                               └──▶ (restart) ──▶ INITIALIZED
-```
+## Requirements
 
-## Build & Run
+- **Java 21+** (e.g. Arch Linux: `sudo pacman -S jdk21-openjdk`)
+- Linux terminal with UTF-8 support (minimum recommended size: `72x22`)
 
-Run all unit & integration tests:
+---
+
+## Installation & Running
+
+### Build from Source
+
 ```bash
 ./mvnw clean test
-```
-
-Package executable JAR:
-```bash
 ./mvnw clean package
 ```
 
-Run PIXEL from the project root in an interactive Linux terminal:
+### Run Using the Linux Launcher
+
 ```bash
-java -jar target/pixel-0.1.0.jar
+./pixel
 ```
 
-Or via Maven Wrapper:
+### Install Locally (`~/.local/bin/pixel`)
+
 ```bash
+./install.sh
+pixel
+```
+
+To uninstall:
+
+```bash
+./install.sh --uninstall
+```
+
+### Run Directly via JAR or Maven
+
+```bash
+java -jar target/pixel-0.1.0.jar
+# or
 ./mvnw spring-boot:run
 ```
+
+---
 
 ## Controls
 
 | Context | Key | Action |
 | --- | --- | --- |
-| Launcher | `↑` / `↓` / `←` / `→` | Navigate menu, games, or settings |
-| Launcher | `Enter` / `Space` | Select item / launch game / toggle setting |
-| Launcher | `Esc` / `Tab` | Return / switch focus |
-| Launcher | `1` – `6` | Jump directly to a section |
-| Launcher | `q` or `Ctrl+C` | Exit PIXEL safely |
-| In-Game | `Arrows` / `WASD` | Game movement |
-| In-Game | `P` | Pause / Resume |
-| In-Game | `R` | Restart (when paused or finished) |
-| In-Game | `Esc` / `Q` | Exit game and return to launcher |
+| **Launcher** | `↑` / `↓` / `←` / `→` | Navigate menu, games, or filters |
+| **Launcher** | `Enter` / `Space` | Select item, launch game, or toggle setting |
+| **Launcher** | `Tab` / `Esc` | Switch focus / Return |
+| **Launcher** | `1`–`8` | Jump directly to a section |
+| **Launcher** | `q` or `Ctrl+C` | Exit PIXEL safely |
+| **Profiles** | `N` / `R` / `D` | New / Rename / Delete profile |
+| **In-Game** | `Arrows` / `WASD` | Movement / Cursor |
+| **In-Game** | `P` / `R` / `Esc` | Pause / Restart / Exit to launcher |
+
+---
+
+## Configuration & User Data
+
+- **Database**: `~/.pixel/pixel.db` (auto-created and migrated via Flyway on first launch).
+- **Backup**: `cp ~/.pixel/pixel.db ~/.pixel/pixel.db.bak`
+
+---
+
+## Documentation
+
+- [User Guide](USER_GUIDE.md)
+- [Architecture](ARCHITECTURE.md)
+- [Plugin Development (Design & Roadmap)](PLUGIN_DEVELOPMENT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
