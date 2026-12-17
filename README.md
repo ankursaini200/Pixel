@@ -169,8 +169,6 @@ PIXEL separates terminal rendering (`com.pixel.ui`), shared engine lifecycle (`c
 - [Architecture](ARCHITECTURE.md)
 - [Docker Guide](DOCKER.md)
 - [Plugin Development (Design & Roadmap)](PLUGIN_DEVELOPMENT.md)
-- [Changelog](CHANGELOG.md)
-- [Release Notes](RELEASE_NOTES.md)
 - [Known Issues](KNOWN_ISSUES.md)
 
 ---
